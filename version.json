@@ -1,4 +1,4 @@
 {
- "v": "2026.12.20.4",
- "notes": "Assignments can link to an assignment sheet, such as a Google Doc."
+ "v": "2026.12.21.1",
+ "notes": "Prompts keep their paragraphs and can be formatted (bold, italics, underlining, lists); the prompt box has a clear Hide button."
 }
