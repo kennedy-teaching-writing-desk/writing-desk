@@ -1,0 +1,32 @@
+import os,sys
+HERE=os.environ.get('WD_TESTS') or os.path.dirname(os.path.abspath(globals().get('__file__','.')));OUT=os.environ.get('WD_OUT',os.path.join(HERE,'out'));os.makedirs(OUT,exist_ok=True)
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch();errs=[];pg=await b.new_page(viewport={'width':1280,'height':900});pg.on('pageerror',lambda e:errs.append(str(e)[:200]))
+    await pg.goto('http://localhost:8791/index.html');await pg.evaluate("localStorage.clear()");await pg.reload();await pg.wait_for_timeout(300)
+    await pg.click('header [data-go=setup]');await pg.wait_for_timeout(300)
+    await pg.evaluate("document.querySelectorAll('#alist details').forEach(d=>d.open=true)");await pg.fill('#alist details:first-child [data-f=sheet]','https://docs.google.com/document/d/abc/edit')
+    await pg.click('[data-go=aadd]');await pg.keyboard.type('Essay 2');await pg.fill('#alist details:last-child [data-f=sheet]','javascript:alert(1)')
+    print('summary:',await pg.text_content('#as0'))
+    await pg.screenshot(path=OUT+'/sh_setup.png')
+    await pg.click('#sf .dlgbar button[value=close]');await pg.wait_for_timeout(300)
+    hrefs=await pg.eval_on_selector_all('a','els=>els.filter(e=>/sheet/i.test(e.textContent)).map(e=>e.getAttribute("href")+" rel="+e.rel)')
+    print('home sheet links:',hrefs)
+    await pg.screenshot(path=OUT+'/sh_home.png')
+    await pg.click('[data-go=write][data-i="0"]');await pg.wait_for_timeout(300)
+    print('prompt open first time:',await pg.evaluate("document.getElementById('pdet').open"),'| sheet btn on page:',await pg.locator('.prompt a').count())
+    await pg.screenshot(path=OUT+'/sh_write_open.png')
+    await pg.click('#pdet>summary');await pg.wait_for_timeout(100)
+    print('after click open:',await pg.evaluate("document.getElementById('pdet').open"))
+    await pg.screenshot(path=OUT+'/sh_write_shut.png')
+    await pg.click('.prompt [data-v=assign]');await pg.wait_for_timeout(150)
+    print('pane sheet link:',await pg.locator('#sidebody a').count())
+    await pg.click('[data-go=home]');await pg.wait_for_timeout(200)
+    await pg.click('[data-go=write][data-i="1"]');await pg.wait_for_timeout(300)
+    print('2nd: prompt block:',await pg.locator('.prompt').count(),'| pdet open:',await pg.evaluate("document.getElementById('pdet')?.open"),'| hostile link shown:',await pg.locator('.prompt a').count())
+    await pg.reload();await pg.wait_for_timeout(300);await pg.click('[data-go=write][data-i="0"]');await pg.wait_for_timeout(300)
+    print('after reload shut:',not await pg.evaluate("document.getElementById('pdet').open"))
+    print('errors:',errs);await b.close()
+asyncio.run(main())
