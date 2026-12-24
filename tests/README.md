@@ -45,6 +45,7 @@ No test talks to GitHub: the publishing suite answers GitHub's requests itself.
 | hanging_indent | Hanging indents in Works Cited, on screen and in the PDF |
 | legacy_drafts | Drafts saved by older versions still open |
 | link_without_passcode | Class links leave the instructor passcode out |
+| notes_below_page | Notes show as numbers in the text and are typed below the page, under the same rules |
 | multi_class | Several classes on one site |
 | pdf_regression | The same draft makes the same PDF as before |
 | prompt_colors | The prompt box is readable in light, dark and high-contrast themes |
