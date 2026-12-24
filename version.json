@@ -1,4 +1,4 @@
 {
- "v": "2026.12.21.1",
- "notes": "Prompts keep their paragraphs and can be formatted (bold, italics, underlining, lists); the prompt box has a clear Hide button."
+ "v": "2026.12.24.1",
+ "notes": "Updates appear on the next visit; class links no longer carry the instructor passcode."
 }
