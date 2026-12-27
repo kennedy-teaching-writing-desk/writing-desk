@@ -31,6 +31,7 @@ No test talks to GitHub: the publishing suite answers GitHub's requests itself.
 
 | Suite | Checks |
 | --- | --- |
+| assignment_links | Links that open one assignment, with or without a class link, and across saved classes |
 | assignment_pane | The assignment pane and prompt shown beside the writing |
 | assignment_sheet | Linked assignment sheets (Google Doc links) and their safety checks |
 | attacks | Hostile pasted text, links and file contents are cleaned or refused |
